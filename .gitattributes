@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+package-lock.json linguist-generated=true
+
+# Exclude non-package files from Elm package zipballs (git archive).
+/tests export-ignore
+/scripts export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/HTTP.md export-ignore
+/RECIPES.md export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore

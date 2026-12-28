@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: elm-klar-api
+
+      - uses: actions/checkout@v4
+        with:
+          repository: davidtoska/elm-klar
+          ref: slim-v1
+          path: elm-klar
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: elm-klar-api/package-lock.json
+
+      - run: npm ci
+        working-directory: elm-klar-api
+
+      - run: npm run check
+        working-directory: elm-klar-api
